@@ -1138,3 +1138,269 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Light Theme Refinements & New Components (Qualifications / CV Page)
+   ========================================================================== */
+
+body.light .chip {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+body.light .date-badge {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+body.light .mobile-nav {
+  background: rgba(248, 250, 252, 0.96);
+}
+
+body.light .project-badge {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.btn-emerald {
+  background: var(--gradient-emerald);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
+}
+
+.btn-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(16, 185, 129, 0.45);
+  color: #ffffff;
+}
+
+.nav-cv-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* Qualifications Page Layout */
+.qual-hero {
+  padding: 40px 0 32px;
+}
+
+.qual-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qual-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.qual-title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.qual-role {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-cyan);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.qual-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.qual-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.qual-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.capability-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-highlight);
+}
+
+.capability-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.education-highlight {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.capstone-box {
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* PDF Viewer Container */
+.pdf-viewer-shell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.pdf-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 760px;
+  border: none;
+  display: block;
+  background: #0b1120;
+}
+
+.pdf-fallback {
+  padding: 28px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .education-highlight {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-frame {
+    height: 540px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-cv-label {
+    display: none;
+  }
+}
+
+/* Print-Friendly Resume Layout */
+@media print {
+  header,
+  .mobile-nav,
+  .grid-background,
+  .no-print,
+  .toast,
+  #cv-preview {
+    display: none !important;
+  }
+
+  body,
+  body.light {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  section {
+    padding: 16px 0;
+    break-inside: avoid;
+  }
+
+  .glass-card,
+  .skill-card,
+  .timeline-card,
+  .capability-card,
+  .project-card,
+  .capstone-box {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .gradient-text {
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+}
